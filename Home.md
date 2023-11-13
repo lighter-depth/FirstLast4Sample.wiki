@@ -283,6 +283,10 @@ args
 > [!NOTE]
 > FirstLast4は挿入文字列リテラル(`$"`)をサポートしません。代替として[string.Format](https://learn.microsoft.com/ja-jp/dotnet/api/system.string.format?view=net-7.0#system-string-format(system-string-system-object()))メソッドを用いることができます。
 
+### null リテラル
+`null`キーワードを用いることで、いかなるオブジェクトも参照していないnull参照を表すことができます。  
+nullは、参照型の変数、およびnull許容値型の変数に代入することができます。
+
 ### 正規表現リテラル
 `` `^[あ-う]{2,5}[がぐ]ー*$` ``のように、バッククオート(`` ` ``)で囲まれた文字は**正規表現リテラル**として解釈されます。  
 正規表現リテラルは[`Regex`型](https://learn.microsoft.com/ja-jp/dotnet/api/system.text.regularexpressions.regex?view=net-7.0)のオブジェクトに変換されるため、`Regex`型のメソッド(`IsMatch`など)を用いたマッチングが可能です。
@@ -421,3 +425,15 @@ word_name
  : ('ぁ'..'ゟ' | 'ー')*
  ;
 ```
+Deduceリテラルは、内部的には[Word.FromString](https://github.com/lighter-depth/FirstLast4Sample/wiki/Word-%E6%A7%8B%E9%80%A0%E4%BD%93#fromstringstring)メソッドの呼び出しと等価です。
+すなわち、以下の二つのコードは完全に同一のものとみなされます。
+```javascript
+// Deduce リテラル
+/りんご/d
+
+// 明示的なメソッド呼び出し
+Word.FromString("りんご")
+```
+> [!NOTE]
+> タイプの推論に失敗した場合は、必ず無属性のインスタンスが生成されます。  
+> 単語が無属性辞書に含まれるかどうかを加味したい場合は、`@TN`辞書セレクタを用いてください。
