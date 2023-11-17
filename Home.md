@@ -97,6 +97,7 @@ args
 - [Average<TSource>(IEnumerable<TSource>, Func<TSource,Int32>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.average?view=net-7.0#system-linq-enumerable-average-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-int32))))
 - [Average<TSource>(IEnumerable<TSource>, Func<TSource,Int64>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.average?view=net-7.0#system-linq-enumerable-average-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-int64))))
 - [Average<TSource>(IEnumerable<TSource>, Func<TSource,Single>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.average?view=net-7.0#system-linq-enumerable-average-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-single))))
+- [Cast<TResult>(IEnumerable)](https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.cast?view=net-8.0#system-linq-enumerable-cast-1(system-collections-ienumerable))
 - [Concat<TSource>(IEnumerable<TSource>, IEnumerable<TSource>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.concat?view=net-7.0#system-linq-enumerable-concat-1(system-collections-generic-ienumerable((-0))-system-collections-generic-ienumerable((-0))))
 - [Contains<TSource>(IEnumerable<TSource>, TSource)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.contains?view=net-7.0#system-linq-enumerable-contains-1(system-collections-generic-ienumerable((-0))-0))
 - [Count<TSource>(IEnumerable<TSource>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.count?view=net-7.0#system-linq-enumerable-count-1(system-collections-generic-ienumerable((-0))))
@@ -130,6 +131,7 @@ args
 - [Min<TSource>(IEnumerable<TSource>, Func<TSource,Int32>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.min?view=net-7.0#system-linq-enumerable-min-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-int32))))
 - [Min<TSource>(IEnumerable<TSource>, Func<TSource,Int64>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.min?view=net-7.0#system-linq-enumerable-min-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-int64))))
 - [Min<TSource>(IEnumerable<TSource>, Func<TSource,Single>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.min?view=net-7.0#system-linq-enumerable-min-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-single))))
+- [OfType<TResult>(IEnumerable)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.oftype?view=net-7.0#system-linq-enumerable-oftype-1(system-collections-ienumerable))
 - [OrderBy<TSource,TKey>(IEnumerable<TSource>, Func<TSource,TKey>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.orderby?view=net-7.0#system-linq-enumerable-orderby-2(system-collections-generic-ienumerable((-0))-system-func((-0-1))))
 - [OrderByDescending<TSource,TKey>(IEnumerable<TSource>, Func<TSource,TKey>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.orderbydescending?view=net-7.0#system-linq-enumerable-orderbydescending-2(system-collections-generic-ienumerable((-0))-system-func((-0-1))))
 - [Select<TSource,TResult>(IEnumerable<TSource>, Func<TSource,TResult>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.select?view=net-7.0#system-linq-enumerable-select-2(system-collections-generic-ienumerable((-0))-system-func((-0-1))))
@@ -273,8 +275,38 @@ ADD(2 * 2, 5 - 1) // 8
 一時マクロはモジュール読み込み時に解釈と展開が行われ、実行時には情報を完全に消失します。
 
 ### 定義の削除
+`#undef`および`#clear`ディレクティブを使用することで、同一モジュールで定義済みのシンボルあるいはマクロを削除することができます。
+
+#### 指定シンボルの削除
+`#undef`ディレクティブを用いることで、**シンボル指定による削除**を行うことができます。
+```c
+#undef SYMBOL_NAME
+```
+`#undef`ディレクティブによる定義の削除は同一モジュール内のシンボルにのみ有効であり、外部のシンボルを削除することはできません。
+
+> [!NOTE]
+> スクリプト実行の文脈中において外部のシンボルを無効にする必要がある場合には、`#exclude`ディレクティブを使用することが可能です。詳細は[モジュールの管理]()を参照してください。
+
+#### ユーザー定義シンボルの削除
+`#clear`ディレクティブを使用することで、ユーザーにより定義されたシンボル(`USER_DEFINED`モジュールに属するシンボル)をすべて削除することが可能です。  
+```c
+// マクロの定義
+#define ADD(X, Y) ((X) + (Y))
+
+ADD(1, 2) // 3
+
+// 削除
+#clear
+
+ADD(1, 2) // エラー: 未定義のシンボル'ADD'
+``` 
+`#clear`ディレクティブはスクリプト実行の文脈中においてのみ有効です。
+
 ### 表示
+`#show`
 ### モジュールの管理
+### プラグマ
+`#pragma`
 
 ## リテラル
 手動クエリは、以下のリテラルをサポートします。
@@ -472,3 +504,37 @@ Word.FromString("りんご")
 > [!NOTE]
 > タイプの推論に失敗した場合は、必ず無属性のインスタンスが生成されます。  
 > 単語が無属性辞書に含まれるかどうかを加味したい場合は、`@TN`辞書セレクタを用いてください。
+
+## `@item`キーワード
+クエリ演算子内部の文脈において、**`@item`キーワード**を使用することで現在列挙されている値をキャプチャすることができます。  
+`@item`キーワードを含む式は、自動的にそれをラップするデリゲートへと変換されます。
+
+<br>
+
+以下のコードは、`@item`キーワードを用いてクエリを行う例です。
+```csharp
+// @item キーワードの例
+@TW.Where(@item.Start == 'あ' && @item.End == 'ぬ') 
+
+// 変換結果
+@TW.Where(item => item.Start == 'あ' && item.End == 'ぬ')
+```
+また、`@item`キーワードに対するメンバー アクセスを行う場合には、キーワードを省略することが可能です。  
+すなわち、以下の二つのコードは同じコードへと展開されます。
+```csharp
+@TW.Select(@item.Start)
+
+@TW.Select(Start)
+```
+## キャスト演算子
+## 主要な型
+### AttackInfo 構造体
+### Word 構造体
+### WordType 列挙型
+## 組み込み型の拡張
+### String クラス
+#### 拡張メソッド
+#### 拡張プロパティ
+#### メンバーのエイリアス
+### IEnumerable<T> インターフェース
+#### 拡張メソッド
