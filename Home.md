@@ -3,7 +3,7 @@
 ## 基本的な構文
 次のコマンドは、有効なクエリの一例です。
 ```csharp
-@TW.Where(x => x.\c($C) && x.Start == 'あ').Select(x => x.Name + " Length: " + x.Name.Length.ToString())
+@TW.Where(w => w.\c($C) && w.Start == 'あ').Select(w => \$("{0} Length: {1}", w.Name, w.Name.Length))
 ```
 出力:
 ```
@@ -17,13 +17,13 @@
 **辞書セレクタ**を用いてクエリの対象となる辞書を指定し、**メソッド チェーン**を用いて具体的な操作を指定します。  
 ```csharp
 // コマンドの例
-@NN.Where(x => x.FirstChar == 'あ').Select(x => x.LastChar)
+@NN.Where(n => n.FirstChar == 'あ').Select(n => n.LastChar)
 
 // 辞書セレクタ部
 @NN
 
 // メソッド チェーン部
-.Where(x => x.FirstChar == 'あ').Select(x => x.LastChar)
+.Where(n => n.FirstChar == 'あ').Select(n => n.LastChar)
 ```
 <br>
 
@@ -277,7 +277,7 @@ ADD(2 * 2, 5 - 1) // 8
 `#transient`ディレクティブを使用することにより、**一時マクロ**の定義を行うことができます。  
 以下のコードは、一時マクロを定義し使用する例です。
 ```c
-#transient __STARTSWITH__(X) @TW.Where(@item.Start == 'X')
+#transient __STARTSWITH__(X) @TW.Where(Start == 'X')
 
 #define STARTA __STARTSWITH__(あ)
 #define STARTNU __STARTSWITH__(ぬ)
@@ -295,7 +295,7 @@ ADD(2 * 2, 5 - 1) // 8
 `#undef`ディレクティブによる定義の削除は同一モジュール内のシンボルにのみ有効であり、外部のシンボルを削除することはできません。
 
 > [!NOTE]
-> スクリプト実行の文脈中において外部のシンボルを無効にする必要がある場合には、`#exclude`ディレクティブを使用することが可能です。詳細は[モジュールの管理](https://github.com/lighter-depth/FirstLast4Sample/wiki#%E3%83%A2%E3%82%B8%E3%83%A5%E3%83%BC%E3%83%AB%E3%81%AE%E7%AE%A1%E7%90%86)を参照してください。
+> スクリプト実行の文脈中において外部のシンボルを無効にする必要がある場合には、`#exclude`または`#delete`ディレクティブを使用することが可能です。詳細は[モジュールの管理](https://github.com/lighter-depth/FirstLast4Sample/wiki#%E3%83%A2%E3%82%B8%E3%83%A5%E3%83%BC%E3%83%AB%E3%81%AE%E7%AE%A1%E7%90%86)を参照してください。
 
 #### ユーザー定義シンボルの削除
 `#clear`ディレクティブを使用することで、ユーザーにより定義されたシンボル(`USER_DEFINED`モジュールに属するシンボル)をすべて削除することが可能です。  
@@ -592,10 +592,83 @@ Word.FromString("りんご")
 @TW.Select(Start)
 ```
 ## キャスト演算子
+**キャスト演算子**を用いることで、ある型を別の型に変換するキャスト演算を行うことができます。  
+SBFirstLast4は静的なキャストのみをサポートし、`static_cast`演算子を用いることで演算を実行します。  
+以下の例では、`long`型の配列を`int`型の配列にキャストしています。
+```cpp
+[1L, 2L, 3L].Select(x => static_cast<int>(x))
+```
+> [!IMPORTANT]
+> `static_cast`演算子は、暗黙かつ相互に変換可能であるようなキャストのみをサポートします。
+> 情報の損失を含むキャストや、特殊な型変換が必要である場合には[Convert]()クラスのメソッドを使用してください。
+
 ## 主要な型
+### 標準ライブラリ
+以下の型は、.NET7 標準ライブラリに含まれる型を直接参照しています。これらの型は、組み込み型として使用することが可能です。
+#### クラス
+**System 名前空間**
+- [Object]()
+- [String]()
+**System.Text.RegularExpressions 名前空間**
+- [Capture]()
+- [CaptureCollection]()
+- [Group]()
+- [GroupCollection]()
+- [Match]()
+- [MatchCollection]()
+- [Regex]()
+#### 静的クラス
+**System 名前空間**
+- [Convert]()
+- [Math]()
+#### 構造体
+**System 名前空間**
+- [Boolean]()
+- [Char]()
+- [DateTime]()
+- [Decimal]()
+- [Double]()
+- [Guid]()
+- [Int32]()
+- [Int64]()
+- [Nullable<T>]()
+- [Single]()
+- [UInt32]()
+- [UInt64]()
+#### 列挙型
+**System.Text.RegularExpressions 名前空間**
+- [RegexOptions]()
 ### AttackInfo 構造体
 ### Word 構造体
 ### WordType 列挙型
+|値|メンバー名|表すタイプ|
+|--|--|--|
+|0|`Empty`|無属性あるいは無効|
+|1|`Normal`|ノーマル|
+|2|`Animal`|動物|
+|3|`Plant`|植物|
+|4|`Place`|地名|
+|5|`Emote`|感情|
+|6|`Art`|芸術|
+|7|`Food`|食べ物|
+|8|`Violence`|暴力|
+|9|`Health`|医療|
+|10|`Body`|人体|
+|11|`Mech`|機械|
+|12|`Science`|科学|
+|13|`Time`|時間|
+|14|`Person`|人物|
+|15|`Work`|工作|
+|16|`Cloth`|服飾|
+|17|`Society`|社会|
+|18|`Play`|遊び|
+|19|`Bug`|虫|
+|20|`Math`|数学|
+|21|`Insult`|暴言|
+|22|`Religion`|宗教|
+|23|`Sports`|スポーツ|
+|24|`Weather`|天気|
+|25|`Tale`|物語|
 ## 組み込み型の拡張
 ### 拡張メソッド
 #### String.At(Int32) メソッド
@@ -621,6 +694,7 @@ public static char LastChar(this string str);
 |メンバー名|エイリアス|
 |--|--|
 |`String.Format`|`\$`|
+|`Regex.IsMatch`|`\~`|
 ## モジュール
 **モジュール**とは、複数の有効なシンボルおよびマクロを含んだ、識別可能なファイルを示します。  
 手動クエリにおいて有効なモジュールは、ファイル拡張子`.sbmdl`によって識別されます。  
@@ -661,6 +735,22 @@ requires: REQUIRED_MODULE_1, REQUIRED_MODULE_2;
 モジュール本文は、モジュール名の定義(および依存モジュールの宣言)の直後に記述されます。
 モジュール本文にはコメントおよびプリプロセッサ ディレクティブのみを含めることができ、クエリ本文など、その他の要素を含めることはできません。
 ### モジュールの分類   
-モジュールは、**組み込みモジュール**、**実行時読み込みモジュール**および**ユーザー定義モジュール**の3つに分類されます。  
+モジュールは、**組み込みモジュール**、**実行時読み込みモジュール**および**ユーザー定義モジュール**の3つに分類されます。
+
 #### 組み込みモジュール
 組み込みモジュールは、SBFirstLast4により定義済みのモジュールです。
+
+> [!NOTE]
+> 組み込みモジュールの名前は、すべて`STD`および`STD_`プレフィックスを持ちます。
+> また、`STD`モジュールを除くすべての組み込みモジュールは、`STD`モジュールに依存しています。 
+
+組み込みモジュール内で定義済みであるマクロ並びにシンボルの詳細については、[SBFirstLast4の組み込みモジュール]()を参照してください。
+
+#### 実行時読み込みモジュール
+
+#### ユーザー定義モジュール
+スクリプト実行の文脈下で定義されたシンボルおよびマクロは、**ユーザー定義モジュール**と呼ばれる特殊なモジュールに配置されます。  
+ユーザー定義モジュールは`USER_DEFINED`シンボルで表現され、初期状態では`USER_DEFINED`シンボルが自動で定義されています。
+> [!WARNING]
+> ユーザー定義モジュールの内容は、**セッションを超えて保存されません**。
+> 代替として実行時読み込みモジュールを使用できる場合があります。
