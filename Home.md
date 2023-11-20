@@ -609,6 +609,7 @@ SBFirstLast4は静的なキャストのみをサポートし、`static_cast`演�
 **System 名前空間**
 - [Object]()
 - [String]()
+  
 **System.Text.RegularExpressions 名前空間**
 - [Capture]()
 - [CaptureCollection]()
