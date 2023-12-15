@@ -125,36 +125,36 @@ args
 - [Max&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func<TSource,Int32>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.max?view=net-7.0#system-linq-enumerable-max-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-int32))))
 - [Max&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func<TSource,Int64>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.max?view=net-7.0#system-linq-enumerable-max-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-int64))))
 - [Max&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func<TSource,Single>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.max?view=net-7.0#system-linq-enumerable-max-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-single))))
-- [Min<TSource,TResult>(IEnumerable<TSource>, Func<TSource,TResult>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.min?view=net-7.0#system-linq-enumerable-min-2(system-collections-generic-ienumerable((-0))-system-func((-0-1))))
-- [Min<TSource>(IEnumerable<TSource>, Func<TSource,Decimal>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.min?view=net-7.0#system-linq-enumerable-min-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-decimal))))
-- [Min<TSource>(IEnumerable<TSource>, Func<TSource,Double>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.min?view=net-7.0#system-linq-enumerable-min-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-double))))
-- [Min<TSource>(IEnumerable<TSource>, Func<TSource,Int32>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.min?view=net-7.0#system-linq-enumerable-min-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-int32))))
-- [Min<TSource>(IEnumerable<TSource>, Func<TSource,Int64>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.min?view=net-7.0#system-linq-enumerable-min-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-int64))))
-- [Min<TSource>(IEnumerable<TSource>, Func<TSource,Single>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.min?view=net-7.0#system-linq-enumerable-min-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-single))))
-- [OfType<TResult>(IEnumerable)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.oftype?view=net-7.0#system-linq-enumerable-oftype-1(system-collections-ienumerable))
-- [OrderBy<TSource,TKey>(IEnumerable<TSource>, Func<TSource,TKey>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.orderby?view=net-7.0#system-linq-enumerable-orderby-2(system-collections-generic-ienumerable((-0))-system-func((-0-1))))
-- [OrderByDescending<TSource,TKey>(IEnumerable<TSource>, Func<TSource,TKey>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.orderbydescending?view=net-7.0#system-linq-enumerable-orderbydescending-2(system-collections-generic-ienumerable((-0))-system-func((-0-1))))
-- [Select<TSource,TResult>(IEnumerable<TSource>, Func<TSource,TResult>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.select?view=net-7.0#system-linq-enumerable-select-2(system-collections-generic-ienumerable((-0))-system-func((-0-1))))
-- [SelectMany<TSource,TResult>(IEnumerable<TSource>, Func<TSource,IEnumerable<TResult>>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.selectmany?view=net-7.0#system-linq-enumerable-selectmany-2(system-collections-generic-ienumerable((-0))-system-func((-0-system-collections-generic-ienumerable((-1))))))
-- [Single<TSource>(IEnumerable<TSource>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.single?view=net-7.0#system-linq-enumerable-single-1(system-collections-generic-ienumerable((-0))))
-- [Single<TSource>(IEnumerable<TSource>, Func<TSource,Boolean>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.single?view=net-7.0#system-linq-enumerable-single-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-boolean))))
-- [SingleOrDefault<TSource>(IEnumerable<TSource>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.singleordefault?view=net-7.0#system-linq-enumerable-singleordefault-1(system-collections-generic-ienumerable((-0))))
-- [SingleOrDefault<TSource>(IEnumerable<TSource>, Func<TSource,Boolean>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.singleordefault?view=net-7.0#system-linq-enumerable-singleordefault-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-boolean))))
-- [Skip<TSource>(IEnumerable<TSource>, Int32)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.skip?view=net-7.0#system-linq-enumerable-skip-1(system-collections-generic-ienumerable((-0))-system-int32))
-- [SkipWhile<TSource>(IEnumerable<TSource>, Func<TSource,Boolean>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.skipwhile?view=net-7.0#system-linq-enumerable-skipwhile-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-boolean))))
-- [Sum<TSource>(IEnumerable<TSource>, Func<TSource,Decimal>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.sum?view=net-7.0#system-linq-enumerable-sum-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-decimal))))
-- [Sum<TSource>(IEnumerable<TSource>, Func<TSource,Double>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.sum?view=net-7.0#system-linq-enumerable-sum-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-double))))
-- [Sum<TSource>(IEnumerable<TSource>, Func<TSource,Int32>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.sum?view=net-7.0#system-linq-enumerable-sum-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-int32))))
-- [Sum<TSource>(IEnumerable<TSource>, Func<TSource,Int64>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.sum?view=net-7.0#system-linq-enumerable-sum-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-int64))))
-- [Sum<TSource>(IEnumerable<TSource>, Func<TSource,Single>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.sum?view=net-7.0#system-linq-enumerable-sum-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-single))))
-- [Take<TSource>(IEnumerable<TSource>, Int32)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.take?view=net-7.0#system-linq-enumerable-take-1(system-collections-generic-ienumerable((-0))-system-int32))
-- [TakeWhile<TSource>(IEnumerable<TSource>, Func<TSource,Boolean>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.takewhile?view=net-7.0#system-linq-enumerable-takewhile-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-boolean))))
-- [ThenBy<TSource,TKey>(IOrderedEnumerable<TSource>, Func<TSource,TKey>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.thenby?view=net-7.0#system-linq-enumerable-thenby-2(system-linq-iorderedenumerable((-0))-system-func((-0-1))))
-- [ThenByDescending<TSource,TKey>(IOrderedEnumerable<TSource>, Func<TSource,TKey>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.thenbydescending?view=net-7.0#system-linq-enumerable-thenbydescending-2(system-linq-iorderedenumerable((-0))-system-func((-0-1))))
-- [ToArray<TSource>(IEnumerable<TSource>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.toarray?view=net-7.0#system-linq-enumerable-toarray-1(system-collections-generic-ienumerable((-0))))
-- [ToList<TSource>(IEnumerable<TSource>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.tolist?view=net-7.0#system-linq-enumerable-tolist-1(system-collections-generic-ienumerable((-0))))
-- [Union<TSource>(IEnumerable<TSource>, IEnumerable<TSource>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.union?view=net-7.0#system-linq-enumerable-union-1(system-collections-generic-ienumerable((-0))-system-collections-generic-ienumerable((-0))))
-- [Where<TSource>(IEnumerable<TSource>, Func<TSource,Boolean>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.where?view=net-7.0#system-linq-enumerable-where-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-boolean))))
+- [Min<TSource,TResult>(IEnumerable&lt;TSource&gt;, Func<TSource,TResult>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.min?view=net-7.0#system-linq-enumerable-min-2(system-collections-generic-ienumerable((-0))-system-func((-0-1))))
+- [Min&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func<TSource,Decimal>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.min?view=net-7.0#system-linq-enumerable-min-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-decimal))))
+- [Min&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func<TSource,Double>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.min?view=net-7.0#system-linq-enumerable-min-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-double))))
+- [Min&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func<TSource,Int32>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.min?view=net-7.0#system-linq-enumerable-min-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-int32))))
+- [Min&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func<TSource,Int64>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.min?view=net-7.0#system-linq-enumerable-min-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-int64))))
+- [Min&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func<TSource,Single>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.min?view=net-7.0#system-linq-enumerable-min-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-single))))
+- [OfType&lt;TResult&gt;(IEnumerable)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.oftype?view=net-7.0#system-linq-enumerable-oftype-1(system-collections-ienumerable))
+- [OrderBy<TSource,TKey>(IEnumerable&lt;TSource&gt;, Func<TSource,TKey>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.orderby?view=net-7.0#system-linq-enumerable-orderby-2(system-collections-generic-ienumerable((-0))-system-func((-0-1))))
+- [OrderByDescending<TSource,TKey>(IEnumerable&lt;TSource&gt;, Func<TSource,TKey>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.orderbydescending?view=net-7.0#system-linq-enumerable-orderbydescending-2(system-collections-generic-ienumerable((-0))-system-func((-0-1))))
+- [Select<TSource,TResult>(IEnumerable&lt;TSource&gt;, Func<TSource,TResult>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.select?view=net-7.0#system-linq-enumerable-select-2(system-collections-generic-ienumerable((-0))-system-func((-0-1))))
+- [SelectMany<TSource,TResult>(IEnumerable&lt;TSource&gt;, Func<TSource,IEnumerable&lt;TResult&gt;>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.selectmany?view=net-7.0#system-linq-enumerable-selectmany-2(system-collections-generic-ienumerable((-0))-system-func((-0-system-collections-generic-ienumerable((-1))))))
+- [Single&lt;TSource&gt;(IEnumerable&lt;TSource&gt;)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.single?view=net-7.0#system-linq-enumerable-single-1(system-collections-generic-ienumerable((-0))))
+- [Single&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func<TSource,Boolean>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.single?view=net-7.0#system-linq-enumerable-single-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-boolean))))
+- [SingleOrDefault&lt;TSource&gt;(IEnumerable&lt;TSource&gt;)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.singleordefault?view=net-7.0#system-linq-enumerable-singleordefault-1(system-collections-generic-ienumerable((-0))))
+- [SingleOrDefault&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func<TSource,Boolean>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.singleordefault?view=net-7.0#system-linq-enumerable-singleordefault-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-boolean))))
+- [Skip&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Int32)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.skip?view=net-7.0#system-linq-enumerable-skip-1(system-collections-generic-ienumerable((-0))-system-int32))
+- [SkipWhile&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func<TSource,Boolean>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.skipwhile?view=net-7.0#system-linq-enumerable-skipwhile-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-boolean))))
+- [Sum&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func<TSource,Decimal>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.sum?view=net-7.0#system-linq-enumerable-sum-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-decimal))))
+- [Sum&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func<TSource,Double>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.sum?view=net-7.0#system-linq-enumerable-sum-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-double))))
+- [Sum&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func<TSource,Int32>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.sum?view=net-7.0#system-linq-enumerable-sum-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-int32))))
+- [Sum&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func<TSource,Int64>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.sum?view=net-7.0#system-linq-enumerable-sum-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-int64))))
+- [Sum&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func<TSource,Single>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.sum?view=net-7.0#system-linq-enumerable-sum-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-single))))
+- [Take&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Int32)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.take?view=net-7.0#system-linq-enumerable-take-1(system-collections-generic-ienumerable((-0))-system-int32))
+- [TakeWhile&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func<TSource,Boolean>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.takewhile?view=net-7.0#system-linq-enumerable-takewhile-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-boolean))))
+- [ThenBy<TSource,TKey>(IOrderedEnumerable&lt;TSource&gt;, Func<TSource,TKey>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.thenby?view=net-7.0#system-linq-enumerable-thenby-2(system-linq-iorderedenumerable((-0))-system-func((-0-1))))
+- [ThenByDescending<TSource,TKey>(IOrderedEnumerable&lt;TSource&gt;, Func<TSource,TKey>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.thenbydescending?view=net-7.0#system-linq-enumerable-thenbydescending-2(system-linq-iorderedenumerable((-0))-system-func((-0-1))))
+- [ToArray&lt;TSource&gt;(IEnumerable&lt;TSource&gt;)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.toarray?view=net-7.0#system-linq-enumerable-toarray-1(system-collections-generic-ienumerable((-0))))
+- [ToList&lt;TSource&gt;(IEnumerable&lt;TSource&gt;)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.tolist?view=net-7.0#system-linq-enumerable-tolist-1(system-collections-generic-ienumerable((-0))))
+- [Union&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.union?view=net-7.0#system-linq-enumerable-union-1(system-collections-generic-ienumerable((-0))-system-collections-generic-ienumerable((-0))))
+- [Where&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func<TSource,Boolean>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.where?view=net-7.0#system-linq-enumerable-where-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-boolean))))
  
 </div>
 </details>
@@ -184,10 +184,10 @@ args
 #### 集合クエリ内部
 以下のクエリ演算子内部では、通常のクエリ内部の機能に加えて、クエリ演算子の使用も可能です。
 
-- Concat(IEnumerable, IEnumerable)
-- Except(IEnumerable, IEnumerable)
-- Intersect(IEnumerable, IEnumerable)
-- Union(IEnumerable, IEnumerable)
+- Concat&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;)
+- Except&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;)
+- Intersect&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;)
+- Union&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;)
 
 ### クエリ外部
 メソッド チェーンの外部(トップ レベル)では、クエリ内部に加えて以下の機能を利用することができます。
@@ -416,7 +416,7 @@ ADD(1, 2) // 3
 > FirstLast4は挿入文字列リテラル(`$"`)をサポートしません。代替として[string.Format](https://learn.microsoft.com/ja-jp/dotnet/api/system.string.format?view=net-7.0#system-string-format(system-string-system-object()))メソッドを用いることができます。
 
 ### null リテラル
-`null`キーワードを用いることで、いかなるオブジェクトも参照していないnull参照を表すことができます。  
+`null`キーワードを用いることで、null参照を表すことができます。  
 nullは、参照型の変数、およびnull許容値型の変数に代入することができます。
 
 ### 正規表現リテラル
@@ -625,15 +625,20 @@ SBFirstLast4は静的なキャストのみをサポートし、`static_cast`演�
 #### 構造体
 **System 名前空間**
 - [Boolean]()
+- [Byte]()
 - [Char]()
 - [DateTime]()
 - [Decimal]()
 - [Double]()
 - [Guid]()
+- [Int16]()
 - [Int32]()
 - [Int64]()
-- [Nullable<T>]()
+- [Nullable&lt;T&gt;]()
+- [SByte]()
 - [Single]()
+- [TimeSpan]()
+- [UInt16]()
 - [UInt32]()
 - [UInt64]()
 #### 列挙型
@@ -748,6 +753,7 @@ requires: REQUIRED_MODULE_1, REQUIRED_MODULE_2;
 組み込みモジュール内で定義済みであるマクロ並びにシンボルの詳細については、[SBFirstLast4の組み込みモジュール]()を参照してください。
 
 #### 実行時読み込みモジュール
+手動クエリに読み込まれるモジュールのうち、SBFirstLast4により定義済みでないものを**実行時読み込みモジュール**と呼びます。実行時読み込みモジュールの内容はセッションを超えて保存され、手動クエリを起動するたびに自動で読み込みが行われます。
 
 #### ユーザー定義モジュール
 スクリプト実行の文脈下で定義されたシンボルおよびマクロは、**ユーザー定義モジュール**と呼ばれる特殊なモジュールに配置されます。  
