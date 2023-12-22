@@ -1,0 +1,1 @@
+# WordType 列挙型
