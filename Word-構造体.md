@@ -20,7 +20,9 @@ public readonly record struct Word(string Name, WordType Type1, WordType Type2)
 - `IsHeal`: 単語が「回復単語」であるかどうかを表す`bool`型のプロパティです。医療タイプ、あるいは食べ物タイプを含む単語に対し、無条件で`true`となります。
 - `IsSingleType`: 単語が単タイプであるかどうかを表す`bool`型のプロパティです。このプロパティは、通常の単語生成規則を満たすインスタンス(第一タイプを主要タイプとする規則)上に用いられることを想定しています。
 - `IsViolence`: 単語が「暴力単語」であるかどうかを表す`bool`型のプロパティです。暴力タイプを含み、なおかつ回復単語でない単語に対してのみ`true`となります。
+- `Length`: 単語の長さを示す`int`型のプロパティです。このプロパティは`Name.Length`と同じ値を返します。
 - `Start`: 単語の「最初の文字」を表す`char`型のプロパティです。このプロパティは`Name.FirstChar`と同じ値を示します。
+- `Types`: 単語が含むタイプを示す`List&lt;WordType&gt;`型のプロパティです。単語が無属性の場合は空のリストが返されます。
 ## メソッド
 ### CalcEffectiveDmg(Word)
 このインスタンスを攻撃側、`other`を防御側の単語とした際の、タイプ相性によるダメージ倍率を計算します。  
@@ -53,7 +55,17 @@ public bool Contains(WordType type);
 ```csharp
 public bool Contains(WordType type1, WordType type2);
 ```
-### Contains(IEnumerable<Word>)
+### Contains(IEnumerable&lt;Word&gt;)
+指定されたタイプのいずれかを、このインスタンスが含むかどうかを示します。  
+メソッドのエイリアスは`\c`です。
+```csharp
+public bool Contains(IEnumerable<WordType> types);
+```
+### Deserialize(String)
+独自の形式でシリアル化された文字列から、`Word`クラスのインスタンスを生成します。
+```csharp
+public static Word Deserialize(string? str);
+```
 ### FromString(String)
 文字列値から単語のタイプを推論し、`Word`構造体のインスタンスを生成します。
 > [!NOTE]
@@ -75,7 +87,11 @@ public int IsSuitable(Word prev);
 | 0 | しりとりのルール上正常です。 |
 | 1 | 開始文字が一致していません。 |
 | -1 | 「ん」で終わっています。 |
-
+### Serialize()
+このインスタンスを、独自の形式の文字列にシリアル化します。
+```csharp
+public string Serialize();
+```
 ### ToString()
 このインスタンスの値を、それと等価な文字列形式に変換します。
 ```csharp
