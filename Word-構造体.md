@@ -53,6 +53,7 @@ public bool Contains(WordType type);
 ```csharp
 public bool Contains(WordType type1, WordType type2);
 ```
+### Contains(IEnumerable<Word>)
 ### FromString(String)
 文字列値から単語のタイプを推論し、`Word`構造体のインスタンスを生成します。
 > [!NOTE]
