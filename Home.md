@@ -652,34 +652,6 @@ SBFirstLast4は静的なキャストのみをサポートし、`static_cast`演�
 - AttackInfo 構造体
 - Word 構造体
 - WordType 列挙型
-|値|メンバー名|表すタイプ|
-|--|--|--|
-|0|`Empty`|無属性あるいは無効|
-|1|`Normal`|ノーマル|
-|2|`Animal`|動物|
-|3|`Plant`|植物|
-|4|`Place`|地名|
-|5|`Emote`|感情|
-|6|`Art`|芸術|
-|7|`Food`|食べ物|
-|8|`Violence`|暴力|
-|9|`Health`|医療|
-|10|`Body`|人体|
-|11|`Mech`|機械|
-|12|`Science`|科学|
-|13|`Time`|時間|
-|14|`Person`|人物|
-|15|`Work`|工作|
-|16|`Cloth`|服飾|
-|17|`Society`|社会|
-|18|`Play`|遊び|
-|19|`Bug`|虫|
-|20|`Math`|数学|
-|21|`Insult`|暴言|
-|22|`Religion`|宗教|
-|23|`Sports`|スポーツ|
-|24|`Weather`|天気|
-|25|`Tale`|物語|
 ## 組み込み型の拡張
 ### 拡張メソッド
 #### String.At(Int32) メソッド
