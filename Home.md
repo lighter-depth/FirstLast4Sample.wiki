@@ -607,46 +607,51 @@ SBFirstLast4は静的なキャストのみをサポートし、`static_cast`演�
 以下の型は、.NET7 標準ライブラリに含まれる型を直接参照しています。これらの型は、組み込み型として使用することが可能です。
 #### クラス
 **System 名前空間**
-- [Object]()
-- [String]()
+- Object
+- String
   
 **System.Text.RegularExpressions 名前空間**
-- [Capture]()
-- [CaptureCollection]()
-- [Group]()
-- [GroupCollection]()
-- [Match]()
-- [MatchCollection]()
-- [Regex]()
+- Capture
+- CaptureCollection
+- Group
+- GroupCollection
+- Match
+- MatchCollection
+- Regex
+- RegexRunner
+- RegexRunnerFactory
 #### 静的クラス
 **System 名前空間**
-- [Convert]()
-- [Math]()
+- Convert
+- Math
 #### 構造体
 **System 名前空間**
-- [Boolean]()
-- [Byte]()
-- [Char]()
-- [DateTime]()
-- [Decimal]()
-- [Double]()
-- [Guid]()
-- [Int16]()
-- [Int32]()
-- [Int64]()
-- [Nullable&lt;T&gt;]()
-- [SByte]()
-- [Single]()
-- [TimeSpan]()
-- [UInt16]()
-- [UInt32]()
-- [UInt64]()
+- Boolean
+- Byte
+- Char
+- DateTime
+- DateTimeOffset
+- Decimal
+- Double
+- Guid
+- Int16
+- Int32
+- Int64
+- Nullable&lt;T&gt;
+- SByte
+- Single
+- TimeSpan
+- UInt16
+- UInt32
+- UInt64
 #### 列挙型
 **System.Text.RegularExpressions 名前空間**
-- [RegexOptions]()
-### AttackInfo 構造体
-### Word 構造体
-### WordType 列挙型
+- RegexOptions
+- RegexParseError
+### SBFirstLast4 名前空間の型
+- AttackInfo 構造体
+- Word 構造体
+- WordType 列挙型
 |値|メンバー名|表すタイプ|
 |--|--|--|
 |0|`Empty`|無属性あるいは無効|
