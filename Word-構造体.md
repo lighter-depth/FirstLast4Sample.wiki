@@ -22,7 +22,7 @@ public readonly record struct Word(string Name, WordType Type1, WordType Type2)
 - `IsViolence`: 単語が「暴力単語」であるかどうかを表す`bool`型のプロパティです。暴力タイプを含み、なおかつ回復単語でない単語に対してのみ`true`となります。
 - `Length`: 単語の長さを示す`int`型のプロパティです。このプロパティは`Name.Length`と同じ値を返します。
 - `Start`: 単語の「最初の文字」を表す`char`型のプロパティです。このプロパティは`Name.FirstChar`と同じ値を示します。
-- `Types`: 単語が含むタイプを示す`List&lt;WordType&gt;`型のプロパティです。単語が無属性の場合は空のリストが返されます。
+- `Types`: 単語が含むタイプを示す`List<WordType>`型のプロパティです。単語が無属性の場合は空のリストが返されます。
 ## メソッド
 ### CalcEffectiveDmg(Word)
 このインスタンスを攻撃側、`other`を防御側の単語とした際の、タイプ相性によるダメージ倍率を計算します。  
