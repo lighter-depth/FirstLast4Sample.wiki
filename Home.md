@@ -649,9 +649,8 @@ SBFirstLast4は静的なキャストのみをサポートし、`static_cast`演�
 - RegexOptions
 - RegexParseError
 ### SBFirstLast4 名前空間の型
-- AttackInfo 構造体
-- Word 構造体
-- WordType 列挙型
+- [Word 構造体](https://github.com/lighter-depth/FirstLast4Sample/wiki/Word-構造体)
+- [WordType 列挙型](https://github.com/lighter-depth/FirstLast4Sample/wiki/WordType-列挙型)
 ## 組み込み型の拡張
 ### 拡張メソッド
 #### String.At(Int32) メソッド
