@@ -55,7 +55,7 @@ public bool Contains(WordType type);
 ```csharp
 public bool Contains(WordType type1, WordType type2);
 ```
-### Contains(IEnumerable&lt;Word&gt;)
+### Contains(IEnumerable&lt;WordType&gt;)
 指定されたタイプのいずれかを、このインスタンスが含むかどうかを示します。  
 メソッドのエイリアスは`\c`です。
 ```csharp
