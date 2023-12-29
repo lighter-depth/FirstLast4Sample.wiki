@@ -83,6 +83,18 @@ XEROF( word_name, comparison )
 XEDBY( word_name, comparison )
 ```
 
+#### `XEROF2` マクロ
+指定した単語に対し、指定した倍率の条件をすべて満たして攻撃する単語の一覧を出力します。
+```c
+XEROF2( word_name, comparison1, comparison2 )
+```
+
+#### `XEDBY2` マクロ
+指定した単語が、指定した倍率の条件をすべて満たして攻撃する単語の一覧を出力します。
+```c
+XEDBY2( word_name, comparison1, comparison2 )
+```
+
 #### `SEMIKILLEROF` マクロ
 指定した単語を即死、あるいは準即死する単語の一覧を出力します。
 ```c
@@ -139,7 +151,7 @@ SEMIKILLEDBY( word_name );
 2XEROF( word_name );
 ```
 #### `2XEDBY` マクロ
-指定した単語の攻撃が、ちょうど8倍弱点となる単語の一覧を出力します。
+指定した単語の攻撃が、ちょうど2倍弱点となる単語の一覧を出力します。
 ```c
 2XEDBY( word_name );
 ```
