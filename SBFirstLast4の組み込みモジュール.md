@@ -28,6 +28,12 @@ DAIFUGO( word_name );
 DAIFUGOR( word_name );
 ```
 
+#### `OSHARACE` マクロ
+オシャレースルールにおいて、有効な単語を出力します。
+```c
+OSHARACE( word_name );
+```
+
 #### `STARTS` マクロ
 タイプ付き単語のうち、指定した文字で始まる単語のみを出力します。
 ```c
