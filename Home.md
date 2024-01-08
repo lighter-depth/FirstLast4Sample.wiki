@@ -741,6 +741,25 @@ delete &x // エラー: 存在しない広域変数 "x"
 ```csharp
 public static char At(this string str, int index);
 ```
+#### 
+Enumerable.Sort&lt;T&gt;() メソッド
+シーケンスの要素を昇順に並び替えます。
+```csharp
+public static IEnumerable<T> Sort<T>(this IEnumerable<T> source);
+``` 
+
+#### Enumerable.Shuffle&lt;T&gt;() メソッド
+シーケンスの要素をシャッフルします。
+```csharp
+public static IEnumerable<T> Shuffle<T>(this IEnumerable<T> source);
+```
+
+#### Enumerable.Flatten&lt;T&gt;() メソッド
+ネストされたシーケンスを展開し、単一のシーケンスを生成します。
+```csharp
+public static IEnumerable<T> Flatten<T>(this IEnumerable<IEnumerable<T>> source);
+```
+
 ### 拡張プロパティ
 #### String.FirstChar プロパティ
 この文字列の、しりとりのルール上適切な最初の文字を表します。
