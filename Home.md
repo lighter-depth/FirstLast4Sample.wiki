@@ -741,8 +741,7 @@ delete &x // エラー: 存在しない広域変数 "x"
 ```csharp
 public static char At(this string str, int index);
 ```
-#### 
-Enumerable.Sort&lt;T&gt;() メソッド
+#### Enumerable.Sort&lt;T&gt;() メソッド
 シーケンスの要素を昇順に並び替えます。
 ```csharp
 public static IEnumerable<T> Sort<T>(this IEnumerable<T> source);
