@@ -749,7 +749,7 @@ record Person(string Name, int Age)
 ``` 
 定義されたデータ型は、コンストラクターおよび`ToString`インスタンスメソッドの実装を暗黙に含みます。  
 ```csharp
-record Enployee(string Name, int Age, int Id)
+record Employee(string Name, int Age, int Id)
 
 // コンストラクター呼び出し
 &employee = Employee("Bob", 42, 12345689)
@@ -759,6 +759,10 @@ record Enployee(string Name, int Age, int Id)
 &str // Employee { Name = Bob, Age = 42, Id = 12345678 }
 ```
 生成されるコンストラクターは必ず位置指定であり、名前指定によるオブジェクトの生成はできません。
+
+> [!WARNING]
+> 一度定義されたデータ型に対して、型名の変更、メンバーの変更、および型の削除を行うことはできません。  
+> 同様に、同名のデータ型を多重に定義することはできません。
 
 ## 主要な型
 ### 標準ライブラリ
