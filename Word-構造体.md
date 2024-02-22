@@ -74,6 +74,16 @@ public static Word Deserialize(string? str);
 ```csharp
 public static Word FromString(string name);
 ```
+### FromVerbatim(String, String, String)
+逐語的な文字列から単語を生成します。
+> [!NOTE]
+> `type1`および`type2`引数に渡す文字列は、[String.StringToType](https://github.com/lighter-depth/FirstLast4Sample/wiki/WordType-%E5%88%97%E6%8C%99%E5%9E%8B#stringtotypestring)拡張メソッドと同様の書式である必要があります。
+> ```
+> Word.FromVerbatim("りんご", "食べ物", "植物");
+> ```
+```csharp
+public static Word FromVerbatim(string name, string type1, string type2);
+```
 ### IsSuitable(Word)
 このインスタンスが、指定した`Word`オブジェクトに対し、しりとりのルール上適切であるかどうかを示します。
 ```csharp
