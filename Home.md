@@ -234,6 +234,92 @@ args
 |静的初期化子|×|〇|
 |既定の文脈|`.script`|`.module`|
 
+### 文脈と文脈指定子
+**文脈**を用いることで、実行環境に対し、具体的な入力の処理方法を指示することができます。  
+文脈はスタック上で管理され、**文脈指定子**を用いることで現在の文脈を変更することができます。
+```c
+// スクリプト 文脈
+.script
+
+"Hello"
+&x = 2
+
+// プロシージャ 文脈
+.proc
+if(&x == null)
+  return;
+print(&x);
+
+// 文脈の復帰
+.end
+```
+文脈指定子および対応する文脈の一覧は次の通りです。
+
+<html>
+<table>
+  <thead>
+    <tr>
+      <th>文脈指定子</th>
+      <th>スクリプト</th>
+      <th>モジュール</th>
+      <th>備考</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>.script</code></td>
+      <td>スクリプト実行</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>.module</code></td>
+      <td>インライン モジュール</td>
+      <td>モジュール</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>.proc</code></td>
+      <td>匿名プロシージャ</td>
+      <td></td>
+      <td>引数を指定しない場合</td>
+    </tr>
+    <tr>
+      <td><code>.proc</code></td>
+      <td colspan=2>プロシージャ</td>
+      <td>引数を指定する場合</td>
+    </tr>
+    <tr>
+      <td><code>.init</code></td>
+      <td></td>
+      <td>初期化子</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>.static</code></td>
+      <td></td>
+      <td>静的初期化子</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>.end</code></td>
+      <td colspan=2>文脈の復帰</td>
+      <td>スタック上の文脈を消費して、直前の文脈に復帰します。</td>
+    </tr>
+    <tr>
+      <td><code>.default</code></td>
+      <td colspan=2>既定の文脈</td>
+      <td>文脈スタックをクリアして、実行環境に応じた既定の文脈へ切り替えます。</td>
+    </tr>
+    <tr>
+      <td>※</td>
+      <td colspan=2>実行中のプロシージャ</td>
+      <td>この文脈はランタイムに予約されています。</td>
+    </tr>
+  </tbody>
+</table>
+</html>
+
 ## コメント
 コマンド中、プリプロセッサ ディレクティブ中、モジュール定義中、およびプロシージャ定義中において、`//`から始まる文字列は**コメント**とみなされ、翻訳結果から除外されます。
 
