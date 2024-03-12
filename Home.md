@@ -7,7 +7,7 @@
 ```
 出力:
 ```
-[あむろなみえ Length: 6, あか Length: 2, あんてぃーく Length: 6, あれんじ Length: 4, あーつ Length: 3, あいのて Length: 4, あーてぃすと Length: 6, あーと Length: 3, あると Length: 3, あば Length: 2, あんり Length: 3, あーがいる Length: 5, あんさんぶる Length: 6, あいいろ Length: 4]
+{ あむろなみえ Length: 6, あか Length: 2, あんてぃーく Length: 6, あれんじ Length: 4, あーつ Length: 3, あいのて Length: 4, あーてぃすと Length: 6, あーと Length: 3, あると Length: 3, あば Length: 2, あんり Length: 3, あーがいる Length: 5, あんさんぶる Length: 6, あいいろ Length: 4 }
 ```
 --------------------
 有効なコマンドは、必ず以下の二要素を含まなければなりません。
@@ -97,7 +97,6 @@ args
 - [Average&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func<TSource,Int32>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.average?view=net-7.0#system-linq-enumerable-average-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-int32))))
 - [Average&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func<TSource,Int64>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.average?view=net-7.0#system-linq-enumerable-average-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-int64))))
 - [Average&lt;TSource&st;(IEnumerable&lt;TSource&gt;, Func<TSource,Single>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.average?view=net-7.0#system-linq-enumerable-average-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-single))))
-- [Cast&lt;TResult&gt;(IEnumerable)](https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.cast?view=net-8.0#system-linq-enumerable-cast-1(system-collections-ienumerable))
 - [Concat&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.concat?view=net-7.0#system-linq-enumerable-concat-1(system-collections-generic-ienumerable((-0))-system-collections-generic-ienumerable((-0))))
 - [Contains&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, TSource)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.contains?view=net-7.0#system-linq-enumerable-contains-1(system-collections-generic-ienumerable((-0))-0))
 - [Count&lt;TSource&gt;(IEnumerable&lt;TSource&gt;)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.count?view=net-7.0#system-linq-enumerable-count-1(system-collections-generic-ienumerable((-0))))
@@ -131,7 +130,6 @@ args
 - [Min&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func<TSource,Int32>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.min?view=net-7.0#system-linq-enumerable-min-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-int32))))
 - [Min&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func<TSource,Int64>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.min?view=net-7.0#system-linq-enumerable-min-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-int64))))
 - [Min&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func<TSource,Single>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.min?view=net-7.0#system-linq-enumerable-min-1(system-collections-generic-ienumerable((-0))-system-func((-0-system-single))))
-- [OfType&lt;TResult&gt;(IEnumerable)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.oftype?view=net-7.0#system-linq-enumerable-oftype-1(system-collections-ienumerable))
 - [OrderBy<TSource,TKey>(IEnumerable&lt;TSource&gt;, Func<TSource,TKey>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.orderby?view=net-7.0#system-linq-enumerable-orderby-2(system-collections-generic-ienumerable((-0))-system-func((-0-1))))
 - [OrderByDescending<TSource,TKey>(IEnumerable&lt;TSource&gt;, Func<TSource,TKey>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.orderbydescending?view=net-7.0#system-linq-enumerable-orderbydescending-2(system-collections-generic-ienumerable((-0))-system-func((-0-1))))
 - [Select<TSource,TResult>(IEnumerable&lt;TSource&gt;, Func<TSource,TResult>)](https://learn.microsoft.com/ja-jp/dotnet/api/system.linq.enumerable.select?view=net-7.0#system-linq-enumerable-select-2(system-collections-generic-ienumerable((-0))-system-func((-0-1))))
@@ -324,9 +322,66 @@ print(&x);
 </table>
 </html>
 
-#### `.end`文脈指定子
+#### 文脈の復帰
+`.end`文脈指定子を用いることで、**文脈の復帰**を行うことができます。
+
+```c
+.script
+&x = 1
+.proc Foo!()
+print(&x);
+
+// 文脈の復帰 (.proc => .script)
+.end
+```
+文脈の復帰を行なった場合、その直前の文脈に関する情報を完全に失います。
+
+#### 実行環境の復帰
+トップレベルで`.end`文脈指定子を用いることで、**実行環境の復帰**を行うことができます。
+```c
+.script
+
+.module FOO
+#define FOO "Foo"
+.static
+.proc Bar!()
+print(FOO);
+
+// 文脈の復帰 (.proc => .static)
+.end
+
+// 実行環境の復帰 (.static => .module)
+.end
+
+// 実行環境の復帰 (.module => .script)
+.end
+```
+文脈の復帰を行なった場合と同様に、実行環境の復帰を行なった場合、その直前の実行環境に関する情報を完全に失います。
 
 #### `.default`文脈指定子
+`.default`文脈指定子を使用すると、現在の実行環境下の**文脈スタックを初期化**し、**既定の文脈**へ復帰することができます。
+```c
+module FOO;
+
+.proc Foo!()
+print("Foo");
+
+// 文脈の初期化 (.proc => .module)
+.default
+```
+実行環境を跨いだ文脈の初期化を行うことはできません。  
+次の例では、`.default`文脈指定子を用いて`.init`文脈から`.module`文脈への復帰を試みていますが、実際には無効となり、文脈は変化しません。
+```c
+module Foo;
+.init
+.proc
+
+// 文脈の初期化 (.proc => .init)
+.default
+
+// 無効 (.init => .init)
+.default
+```
 
 ## コメント
 コマンド中、プリプロセッサ ディレクティブ中、モジュール定義中、およびプロシージャ定義中において、`//`から始まる文字列は**コメント**とみなされ、翻訳結果から除外されます。
