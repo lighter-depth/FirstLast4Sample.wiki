@@ -1074,22 +1074,45 @@ record Employee(string Name, int Age, int Id)
 ```csharp
 public static char At(this string str, int index);
 ```
-#### Enumerable.Sort&lt;T&gt;() メソッド
+#### IEnumerable&lt;T&gt;.Sort&lt;T&gt;() メソッド
 シーケンスの要素を昇順に並び替えます。
 ```csharp
 public static IEnumerable<T> Sort<T>(this IEnumerable<T> source);
 ``` 
 
-#### Enumerable.Shuffle&lt;T&gt;() メソッド
+#### IEnumerable&lt;T&gt;.Shuffle&lt;T&gt;() メソッド
 シーケンスの要素をシャッフルします。
 ```csharp
 public static IEnumerable<T> Shuffle<T>(this IEnumerable<T> source);
 ```
 
-#### Enumerable.Flatten&lt;T&gt;() メソッド
+#### IEnumerable&lt;T&gt;.Flatten&lt;T&gt;() メソッド
 ネストされたシーケンスを展開し、単一のシーケンスを生成します。
 ```csharp
 public static IEnumerable<T> Flatten<T>(this IEnumerable<IEnumerable<T>> source);
+```
+
+#### IEnumerable&lt;T&gt;.At&lt;T&gt;(Int32) メソッド
+シーケンスに対し、`Enumerable.ElementAtOrDefault`相当の値を得ます。
+```csharp
+[Postcall] public static T? At<T>(this IEnumerable<T> source, int index);
+```
+#### IEnumerable&lt;T&gt;.StringJoin&lt;T&gt;(Char) メソッド
+指定された連結子を用いて、シーケンスを文字列に結合します。
+```csharp
+[Postcall] public static string StringJoin(this IEnumerable<T> source, char separator);
+```
+
+#### IEnumerable&lt;T&gt;.StringJoin&lt;T&gt;(String) メソッド
+指定された連結子を用いて、シーケンスを文字列に結合します。
+```csharp
+[Postcall] public static string StringJoin(this IEnumerable<T> source, string separator = "");
+```
+
+#### IEnumerable&lt;T&gt;.WithIndex&lt;T&gt;() メソッド
+シーケンスをインデックス付きのシーケンスに変換します。
+```csharp
+[Postcall] public static IEnumerable<(T Item, int Index)> WithIndex<T>(this IEnumerable<T> source);
 ```
 
 ### 拡張プロパティ
