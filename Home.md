@@ -989,6 +989,66 @@ new..Z();
 |`cast`|キャスト演算子|
 |`operator`|任意の演算子|
 
+#### `new` ポストコール オブジェクト
+右オペランドの型および引数に対応するコンストラクタを呼び出します。
+```c
+&list = new..List<int>();
+&list..Add(1);
+
+&dic = new..Dictionary<char, string>();
+&dic..Add('A', "ABC");
+```
+暗黙に定義される構造体の引数なしコンストラクタを呼び出すことはできません。代替として`operator..Default`メソッドを利用できる場合があります。
+```c
+// エラー: 不明なコンストラクタ
+&x = new..int();
+
+// 0
+&x = $default<int>();
+```
+
+#### `init` ポストコール オブジェクト
+右オペランドで指定された型に対応するコレクション初期化子を呼び出します。
+```c
+&list = init..List<int>(1, 2, 3);
+&stack = init..Stack<double>(1.2, 3.4);
+&dic = init..Dictionary<int, char>(,(1, 'A'), ,(2, 'B'));
+```
+右オペランドの型に配列を指定した場合は、コレクション初期化子の代わりに配列初期化子を呼び出します。
+```c
+&arr = init..int[](1, 2, 3);
+
+// true
+&arr..SequenceEqual({ 1, 2, 3 });
+```
+
+#### `tuple` ポストコール オブジェクト
+タプルを生成します。
+```c
+&tuple = tuple..(1, 3.14, "ABC");
+
+// 1
+&tuple.Item1;
+```
+生成されたタプルは`ValueTuple`およびそのジェネリック型のインスタンスです。  
+タプル中の要素には`ValueTuple.Item1`から`ValueTuple.Item7`までのプロパティ、および`ValueTuple.Rest`プロパティを用いてアクセスすることができます。
+```c
+&tuple = tuple..(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
+
+// 9
+tuple.Rest.Item2;
+```
+`STD_SUGARS`モジュールは、`tuple`ポストコールオブジェクトによるタプル生成を簡略化するエイリアス`,()`を提供します。
+```
+&tuple = ,(1, "ABC", /りんご/d);
+
+// りんご(食べ物/植物)
+&tuple.Item3;
+```
+
+#### `cast` ポストコール オブジェクト
+
+
 ## 広域変数
 次の構文を用いることで、**広域変数**を宣言することができます。
 ```c
@@ -1134,7 +1194,7 @@ public static char At(this string str, int index);
 #### IEnumerable&lt;T&gt;.Sort&lt;T&gt;() メソッド
 シーケンスの要素を昇順に並び替えます。
 ```csharp
-public static IEnumerable<T> Sort<T>(this IEnumerable<T> source);
+[Postcall] public static IEnumerable<T> Sort<T>(this IEnumerable<T> source);
 ``` 
 
 #### IEnumerable&lt;T&gt;.Shuffle&lt;T&gt;() メソッド
