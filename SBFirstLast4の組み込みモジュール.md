@@ -1,5 +1,5 @@
 # 組み込みモジュール
-SBFirstLast4には`STD`、`STD_TOOLS`、`STD_KILLERS`、`STD_LISTS`、および`STD_OPERATORS`の五つの組み込みモジュールが存在します。
+SBFirstLast4には`STD`、`STD_TOOLS`、`STD_KILLERS`、`STD_LISTS`、`STD_OPERATORS`および`STD_SUGARS`の六つの組み込みモジュールが存在します。
 
 ## `STD` モジュール
 すべての組み込みモジュールに対する依存性を提供します。このモジュールはマクロを実装しません。
@@ -65,6 +65,12 @@ COUNTF( start_char, end_char );
 ```
 > [!NOTE]
 > `COUNTF`マクロの引数にワイルドカード(`*`)を用いた場合には、該当する引数は「任意の文字」として解釈されます。
+
+#### `UNOMAX`マクロ
+UNOルールにおいて、指定した単語に対する最高打点を上から順に10個出力します。
+```c
+UNOMAX( word_name );
+```
 
 ## `STD_KILLERS` モジュール
 タイプ付き単語に対する即死および指定倍弱点の単語を算出するユーティリティを提供します。
@@ -200,6 +206,8 @@ SEMIKILLST2( type_symbol_1, type_symbol_2 );
 ```c
 4XST2( type_symbol_1, type_symbol_2 );
 ```
+#### `KILLEROFR` マクロ
+#### `KILLEDBYR` マクロ
 ## `STD_LISTS` モジュール
 タイプ別辞書、および特殊な単語の`Word`型辞書を提供します。
 ### シンボル
