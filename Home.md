@@ -1093,10 +1093,10 @@ tuple.Rest.Item2;
 |小なりイコール|`<=`|`LessThanOrEqual`|
 |大なりイコール|`>=`|`GreaterThanOrEqual`|
 |論理積|`&`|`And`|
-|論理和|`|`|`Or`|
+|論理和|`\|`|`Or`|
 |排他的論理和|`^`|`Xor`|
 |条件AND|`&&`|`AndAlso`|
-|条件OR|`||`|`OrElse`|
+|条件OR|`\|\|`|`OrElse`|
 |左シフト|`<<`|`LeftShift`|
 |右シフト|`>>`|`RightShift`|
 |論理シフト|`>>>`|`UnsignedRightShift`|
