@@ -1055,6 +1055,55 @@ tuple.Rest.Item2;
 |`dynamic`|`x as T`|動的なキャストを行います。|
 |`convert`|`IConvertible.ToType`|変換によるキャストを行います。|
 
+#### `operator` ポストコール オブジェクト
+右オペランドに指定した演算子を呼び出します。
+```c
+&x = operator..Add(1, 2);
+
+// true
+&x == 1 + 2;
+```
+`STD_OPERATORS`モジュールは、`operator`ポストコールオブジェクトによる演算子呼び出しを簡略化するマクロを提供します。  
+指定可能な演算子、演算子名、および`STD_OPERATORS`モジュール中のシンボルの対応表は次の通りです。
+|演算子|シンボル|演算子名|
+|---|---|---|
+|単項プラス|`+`|`UnaryPlus`|
+|単項マイナス|`-`|`Negate`|
+|論理否定|`!`|`Not`|
+|ビット補数|`~`|`Complement`|
+|末尾インデックス|`^`|`Index`|
+|typeof|`typeof`|`TypeOf`|
+|sizeof|`sizeof`|`SizeOf`|
+|既定値|`default`|`Default`|
+|`checked`コンテキスト|`checked`|`Checked`|
+|`unchecked`コンテキスト|`unchecked`|`Unchecked`|
+|タスクの完了待ち|(無し)|`Await`|
+|範囲|`..`|`Range`|
+|末尾からの範囲|`..^`|`RangeEnd`|
+|加算|`+`|`Add`|
+|減算|`-`|`Subtract`|
+|乗算|`*`|`Multiply`|
+|除算|`/`|`Divide`|
+|剰余|`%`|`Modulo`|
+|冪乗|`**`|`Power`|
+|等値|`==`|`Equal`|
+|非等値|`!=`|`NotEqual`|
+|小なり|`<`|`LessThan`|
+|大なり|`>`|`GreaterThan`|
+|小なりイコール|`<=`|`LessThanOrEqual`|
+|大なりイコール|`>=`|`GreaterThanOrEqual`|
+|論理積|`&`|`And`|
+|論理和|`|`|`Or`|
+|排他的論理和|`^`|`Xor`|
+|条件AND|`&&`|`AndAlso`|
+|条件OR|`||`|`OrElse`|
+|左シフト|`<<`|`LeftShift`|
+|右シフト|`>>`|`RightShift`|
+|論理シフト|`>>>`|`UnsignedRightShift`|
+|null合体|`??`|`Coalesce`|
+|所属検査|`in`|`In`|
+|条件|`?:`|`Condition`|
+
 ## 広域変数
 次の構文を用いることで、**広域変数**を宣言することができます。
 ```c
