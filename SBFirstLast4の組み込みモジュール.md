@@ -276,6 +276,7 @@ KILLEDBYR( raw_word );
 - `@D4W`: 4注弱点持ち単語の`Word`型辞書
 - `@4XW`: 4倍弱点持ち単語の`Word`型辞書
 
+## `STD_SUGARS`モジュール
 ## `STD_OPERATORS` モジュール
 マクロによる演算操作を提供します。
 ### シンボル
@@ -332,6 +333,7 @@ KILLEDBYR( raw_word );
 $new<type_name>( args );
 ```
 引数`args`の型は`object[]`です。  
+  
 次の例では、マクロを用いて`Word`型のオブジェクトを生成しています。
 ```cs
 var &word = $new<Word>($args("りんご", $F, $Y));
@@ -343,4 +345,34 @@ Word("りんご", $F, $Y); // プレコール
 
 /りんご FY/w; // リテラル
 ```
-#### `$default`マクロ
+#### `$default` マクロ
+指定した型の既定値を生成します。
+```swift
+$default<type_name>();
+```
+型とそれに対応する既定値は次の通りです。
+|種類|既定値|
+|---|---|
+|任意の参照型|`null`|
+|任意の組み込み数値型|`0`|
+|`bool`|`false`|
+|`char`|`\0` (U+0000)|
+|`enum`|式`E(0)`により生成される値。`E`は列挙型識別子です。|
+|`struct`|すべての値型フィールドが既定値に設定され、すべての参照型フィールドが`null`に設定された値。|
+|任意のnull許容値型|`HasValue`プロパティが`false`で、`Value`プロパティが未定義のインスタンス。|
+
+#### `$typeof` マクロ
+指定した型の型情報を表す`Type`型のインスタンスを取得します。
+```c
+$typeof<type_name>();
+```
+
+#### `$sizeof` マクロ
+```swift
+$sizeof<type_name>();
+```
+
+#### `$is` マクロ
+```c
+$is<type_name>( expr );
+```
