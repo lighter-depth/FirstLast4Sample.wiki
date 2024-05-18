@@ -277,6 +277,45 @@ KILLEDBYR( raw_word );
 - `@4XW`: 4倍弱点持ち単語の`Word`型辞書
 
 ## `STD_SUGARS`モジュール
+### Ephemeralマクロ
+#### 文字列補完マクロ
+文字列補完を開始、および終了します。
+- `</`: 文字列補完の開始
+- `/>`: 文字列補完の終了
+### 関数形式マクロ
+#### タプル生成マクロ
+```c
+,( ... );
+```
+#### `procof` マクロ
+```c
+procof( proc_name );
+```
+#### `await` マクロ
+```c
+await( expr );
+```
+### テンプレート形式マクロ
+#### `static_cast` マクロ
+```c
+static_cast<type_name>( expr );
+```
+#### `dynamic_cast` マクロ
+```c
+dynamic_cast<type_name>( expr );
+```
+#### `convert_cast` マクロ
+```c
+convert_cast<type_name>( expr );
+```
+#### `reinterpret_cast` マクロ
+```c
+reinterpret_cast<type_from, type_to>( expr );
+```
+#### `marshal_cast` マクロ
+```c
+marshal_cast<type_from, type_to>( arr );
+```
 ## `STD_OPERATORS` モジュール
 マクロによる演算操作を提供します。
 ### シンボル
