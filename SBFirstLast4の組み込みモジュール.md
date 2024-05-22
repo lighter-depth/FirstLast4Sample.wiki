@@ -187,35 +187,35 @@ SEMIKILLEDBY( word_name );
 ```c
 2XEDBY( word_name );
 ```
-#### `KILLST` マクロ
+#### `KILLABLET` マクロ
 指定したタイプを含む単語のうち、即死単語が存在する単語の一覧を出力します。
 ```c
-KILLST( type_symbol );
+KILLABLET( type_name );
 ```
-#### `SEMIKILLST` マクロ
+#### `SEMIKILLABLET` マクロ
 指定したタイプを含む単語のうち、準即死単語が存在する単語の一覧を出力します。
 ```c
-SEMIKILLST( type_symbol );
+SEMIKILLABLET( type_name );
 ```
-#### `4XST` マクロ
+#### `4XABLET` マクロ
 指定したタイプを含む単語のうち、4倍弱点が存在する単語の一覧を出力します。
 ```c
-4XST( type_symbol );
+4XABLET( type_name );
 ```
-#### `KILLST2` マクロ
+#### `KILLABLET2` マクロ
 指定したタイプをすべて含む単語のうち、即死単語が存在する単語の一覧を出力します。
 ```c
-KILLST2( type_symbol_1, type_symbol_2 );
+KILLABLET2( type_name_1, type_name_2 );
 ```
-#### `SEMIKILLST2` マクロ
+#### `SEMIKILLABLET2` マクロ
 指定したタイプをすべて含む単語のうち、準即死単語が存在する単語の一覧を出力します。
 ```c
-SEMIKILLST2( type_symbol_1, type_symbol_2 );
+SEMIKILLABLET2( type_name_1, type_name_2 );
 ```
-#### `4XST2` マクロ
+#### `4XABLET2` マクロ
 指定したタイプをすべて含む単語のうち、4倍弱点が存在する単語の一覧を出力します。
 ```c
-4XST2( type_symbol_1, type_symbol_2 );
+4XABLET2( type_name_1, type_name_2 );
 ```
 #### `KILLEROFR` マクロ
 指定した逐語的な単語を即死する単語の一覧を出力します。
