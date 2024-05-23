@@ -217,6 +217,22 @@ SEMIKILLABLET2( type_name_1, type_name_2 );
 ```c
 4XABLET2( type_name_1, type_name_2 );
 ```
+
+#### `KILLST` マクロ
+指定したタイプを含む単語に対して、即死攻撃を行うことが可能な単語の一覧を表示します。
+```c
+KILLST( type_name );
+```
+#### `SEMIKILLST` マクロ
+指定したタイプを含む単語に対して、準即死攻撃を行うことが可能な単語の一覧を表示します。
+```c
+SEMIKILLST( type_name );
+```
+#### `4XST` マクロ
+指定したタイプを含む単語に対して、4倍弱点による攻撃を行うことが可能な単語の一覧を表示します。
+```c
+4XST( type_name );
+```
 #### `KILLEROFR` マクロ
 指定した逐語的な単語を即死する単語の一覧を出力します。
 ```c
